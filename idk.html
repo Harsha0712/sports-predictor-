@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sports Win Predictor</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 50px auto; text-align: center; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        input, select, button { width: 90%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ddd; }
+        button { background: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+        #result { margin-top: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🏆 AI Match Predictor</h1>
+        <select id="sport">
+            <option value="Cricket">Cricket</option>
+            <option value="Football">Football</option>
+            <option value="Basketball">Basketball</option>
+            <option value="Badminton">Badminton</option>
+        </select>
+        <input type="text" id="t1" placeholder="Team 1 Name">
+        <input type="text" id="t2" placeholder="Team 2 Name">
+        <button onclick="runPrediction()">Get Win Probability</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function runPrediction() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = "Analyzing match data...";
+            
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    sport: document.getElementById('sport').value,
+                    t1: document.getElementById('t1').value,
+                    t2: document.getElementById('t2').value
+                })
+            });
+            const data = await response.json();
+            resultDiv.innerHTML = `
+                <p>${document.getElementById('t1').value}: ${data.p1}%</p>
+                <p>${document.getElementById('t2').value}: ${data.p2}%</p>
+                <small>${data.reasoning}</small>
+            `;
+        }
+    </script>
+</body>
+</html>
