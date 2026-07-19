@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 # -----------------------
 load_dotenv()
 
-GEMINI_API_KEY = os.environ.get(" AIzaSyDg5320OsVnr3431bfNrSjARJI6hqub9Is")
+GEMINI_API_KEY = os.environ.get(" AIszaSyDg5320OsVnr3431bfNrSjARJI6hqub9I")
 OPENWEATHER_API_KEY = os.environ.get("e6719550c2f6bb99ec9e031a16fe0732")
 RAPIDAPI_KEY = os.environ.get("61fe39a9dbmshe663bc1fe248163p1374bcjsn63ba2aa5de3")
 
